@@ -20,7 +20,7 @@ function CategoryCard({ cat, i }: { cat: any; i: number }) {
   const isLarge = cat.size === 'lg';
   return (
     <motion.a
-      href="#"
+      href="/product/candle-dust-covers"
       initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.9, delay: i * 0.05, ease: [0.22, 0.61, 0.36, 1] }}
       whileHover={{ y: -6 }}

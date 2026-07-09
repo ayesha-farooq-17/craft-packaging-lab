@@ -180,3 +180,22 @@ agent_communication:
       Phase 1 (full homepage + 3D hero) shipped. AHA moment delivered: procedural 3D packaging boxes orbiting a
       central rigid maroon box on ivory hero canvas, scroll-linked lid opening + product emergence, mouse parallax,
       camera zoom. All 13 sections composed. Ready for user review / enhancement direction. No backend testing needed.
+
+  - agent: "main"
+    message: |
+      Phase 2 (Candle Dust Covers product page) shipped at /product/candle-dust-covers. Delivered:
+      - Cinematic 3D product hero: rotatable candle dust cover box with OrbitControls (drag/zoom to inspect), scroll-linked lid opening
+        that reveals a glass candle with animated flickering flame and warm point light.
+      - Live product configurator (Dimensions, Quantity 100-10k slider, Printing method w/ quantity gating, Window cut-out toggle,
+        Material selector, 8 add-on chips). Every selection instantly updates the 3D preview material/foil/window AND the live
+        price estimate ($X.XX/unit + total).
+      - Material selector: 4 substrates (Kraft, Rigid Chipboard, Corrugated, Coated Card) with eco score, weight, benefits chips.
+        Selecting a material swaps the 3D model's PBR material color/roughness/metalness/clearcoat live.
+      - Add-ons: 8 finish chips (Foil, Emboss, Deboss, Spot UV, Soft Touch, Ribbon, Inside Print, Insert) with animated Plus/Check.
+      - Sections: Product Features (8 cards), Best Sellers (horizontal snap carousel w/ scroll buttons + tilt), Process Timeline
+        (6-step horizontal scroll on maroon), Reviews (masonry cards w/ verified badge + stars), Related Products (6 cards),
+        Product FAQ (accordion w/ rotating icons), Support (7 icon cards), Final CTA (huge maroon block).
+      - Main site nav "Products" now routes to product page; Categories cards on homepage also link there.
+      Design remains consistently maroon-first (#5B1020) across nav, CTAs, active states, tabs, decorative gradients.
+      Verified via multiple screenshots. Ready for user review.
+

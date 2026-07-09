@@ -5,10 +5,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'Products', href: '#categories' },
-  { label: 'Industries', href: '#industries' },
-  { label: 'Materials', href: '#materials' },
-  { label: 'Process', href: '#process' },
+  { label: 'Products', href: '/product/candle-dust-covers' },
+  { label: 'Industries', href: '/#industries' },
+  { label: 'Materials', href: '/#materials' },
+  { label: 'Process', href: '/#process' },
   { label: 'Journal', href: '#' },
 ];
 
