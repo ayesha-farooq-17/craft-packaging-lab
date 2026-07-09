@@ -5,11 +5,13 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 
 const NAV_LINKS = [
-  { label: 'Products', href: '/product/candle-dust-covers' },
+  { label: 'Products', href: '/products' },
   { label: 'Industries', href: '/#industries' },
   { label: 'Materials', href: '/#materials' },
-  { label: 'Process', href: '/#process' },
-  { label: 'Journal', href: '#' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Stories', href: '/success-stories' },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
 ];
 
 export default function Navigation() {
@@ -42,7 +44,7 @@ export default function Navigation() {
         </a>
 
         {/* Center nav */}
-        <ul className="hidden lg:flex items-center gap-9 text-[13px] tracking-wide">
+        <ul className="hidden lg:flex items-center gap-6 xl:gap-8 text-[13px] tracking-wide">
           {NAV_LINKS.map((l) => (
             <li key={l.label}>
               <a href={l.href} className="group relative text-ink/75 hover:text-maroon-700 transition-colors">

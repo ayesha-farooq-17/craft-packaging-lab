@@ -183,7 +183,34 @@ agent_communication:
 
   - agent: "main"
     message: |
-      Phase 2 (Candle Dust Covers product page) shipped at /product/candle-dust-covers. Delivered:
+      Phase 3 (Site Expansion v2) shipped. Added 9 new pages, all consistent with existing design system:
+
+      NEW ROUTES:
+      - /blog                                 \u2014 Editorial magazine listing with featured hero + category filter + 3-col grid + newsletter CTA
+      - /blog/[slug]                          \u2014 Article detail w/ sticky TOC + reading progress bar + inline figure/quote + author card + newsletter + related essays
+      - /success-stories                      \u2014 Case study listing w/ featured hero card + stats strip (2400+ brands, 4.9/5, +22% AOV, 11 countries) + grid
+      - /success-stories/[slug]               \u2014 Full case study w/ video testimonial placeholder + results strip + challenge/solution cards + before/after grid + specs (materials/finishes/timeline) + quote hero + related
+      - /products                             \u2014 All 10 collection categories as animated bento cards
+      - /products/rigid-boxes                 \u2014 Rigid Box collection: intro + 4 benefits + applications/materials/finishes + best-sellers + related blog & stories cross-link + CTA
+      - /products/rigid-boxes/luxury-magnetic \u2014 New 3D magnetic rigid box product page (drag/zoom, scroll-linked lid open revealing glass perfume bottle) + full configurator/materials/addons/features/reviews/FAQ/support/CTA
+      - /about                                \u2014 Manifesto + 3 values + 6-milestone timeline + CTA
+      - /contact                              \u2014 Full contact form with product/qty selects + live-chat/email/locations/booking sidebar cards
+
+      NAV UPDATE: 7 items \u2014 Products, Industries, Materials, Blog, Stories, About, Contact.
+
+      NEW COMPONENTS:
+      - shared/PageHero (ivory/maroon/ink variants, breadcrumbs)
+      - blog/BlogListing, blog/BlogArticle
+      - stories/StoriesListing, stories/CaseStudy
+      - collections/ProductsCollection, collections/RigidBoxesCollection
+      - product/MagneticBox3D (new R3F scene) + product/LuxuryMagneticPage
+      - pages/ContactPage
+      - lib/content.ts (7 blog posts, 5 success stories, 10 collections, all realistic content)
+
+      SEO: Per-page metadata (title/description/OG); generateStaticParams for blog and stories; internal linking between products \u2192 blog \u2192 stories.
+
+      All routes verified 200 OK. Screenshots confirm consistent maroon brand across every new page, same editorial typography (Fraunces italic), same eyebrow labels, same button/card styles.
+
       - Cinematic 3D product hero: rotatable candle dust cover box with OrbitControls (drag/zoom to inspect), scroll-linked lid opening
         that reveals a glass candle with animated flickering flame and warm point light.
       - Live product configurator (Dimensions, Quantity 100-10k slider, Printing method w/ quantity gating, Window cut-out toggle,
