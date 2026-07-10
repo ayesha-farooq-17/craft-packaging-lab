@@ -6,12 +6,12 @@ import { Menu, X, ChevronDown } from 'lucide-react';
 
 const NAV_LINKS = [
   { label: 'Products', href: '/products' },
-  { label: 'Industries', href: '/#industries' },
+  { label: 'Inspiration', href: '/inspiration' },
   { label: 'Materials', href: '/#materials' },
   { label: 'Blog', href: '/blog' },
   { label: 'Stories', href: '/success-stories' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'AI Assistant', href: '/ai-assistant' },
 ];
 
 export default function Navigation() {

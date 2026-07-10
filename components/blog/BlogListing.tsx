@@ -2,9 +2,20 @@
 
 import { motion } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import { BLOG_POSTS } from '@/lib/content';
+import { IMAGES } from '@/lib/inspiration';
 import PageHero from '@/components/shared/PageHero';
 import { ArrowUpRight, Clock, Calendar } from 'lucide-react';
+
+const BLOG_IMG: Record<string, string> = {
+  'how-premium-packaging-builds-better-brands': IMAGES.L1,
+  'luxury-packaging-trends-2025': IMAGES.G1,
+  'choosing-the-right-packaging-material': IMAGES.K2,
+  'custom-packaging-for-ecommerce': IMAGES.U3,
+  'rigid-box-vs-corrugated-box': IMAGES.CG1,
+  'how-foil-stamping-improves-luxury-packaging': IMAGES.F1,
+};
 
 function BlogHeroCard({ post }: { post: (typeof BLOG_POSTS)[number] }) {
   return (

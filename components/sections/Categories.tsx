@@ -1,60 +1,46 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Image from 'next/image';
+import Link from 'next/link';
 import { CATEGORIES } from '@/lib/site-data';
+import { IMAGES } from '@/lib/inspiration';
 import { ArrowUpRight } from 'lucide-react';
 
-const CATEGORY_COLORS: Record<string, { bg: string; grad: string }> = {
-  mailer: { bg: '#5B1020', grad: 'from-maroon-700 to-maroon-900' },
-  rigid: { bg: '#1A1210', grad: 'from-ink to-black' },
-  kraft: { bg: '#B08A5C', grad: 'from-[#B08A5C] to-[#8B6A3F]' },
-  cosmetic: { bg: '#E4B0BA', grad: 'from-[#E4B0BA] to-[#B7526A]' },
-  food: { bg: '#2E4A3D', grad: 'from-[#2E4A3D] to-[#1F3226]' },
-  cbd: { bg: '#3D4D2E', grad: 'from-[#3D4D2E] to-[#232E1B]' },
-  retail: { bg: '#C9A876', grad: 'from-gold to-gold-dark' },
-  shipping: { bg: '#8B7355', grad: 'from-[#8B7355] to-[#5C4A38]' },
+const CATEGORY_IMAGES: Record<string, string> = {
+  mailer: IMAGES.K1,
+  rigid: IMAGES.L2,
+  kraft: IMAGES.K2,
+  cosmetic: IMAGES.C2,
+  food: IMAGES.CG2,
+  cbd: IMAGES.EM1,
+  retail: IMAGES.G1,
+  shipping: IMAGES.CG1,
 };
 
 function CategoryCard({ cat, i }: { cat: any; i: number }) {
-  const c = CATEGORY_COLORS[cat.slug] || CATEGORY_COLORS.mailer;
-  const isLarge = cat.size === 'lg';
+  const img = CATEGORY_IMAGES[cat.slug] || IMAGES.L1;
   return (
-    <motion.a
-      href="/product/candle-dust-covers"
+    <motion.div
       initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-80px' }}
       transition={{ duration: 0.9, delay: i * 0.05, ease: [0.22, 0.61, 0.36, 1] }}
       whileHover={{ y: -6 }}
-      className={`group relative overflow-hidden rounded-2xl bg-gradient-to-br ${c.grad} aspect-[5/6]`}
     >
-      <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{
-        backgroundImage: 'radial-gradient(600px 300px at 30% 20%, rgba(255,255,255,0.4), transparent 60%)'
-      }} />
-
-      {/* Illustrated box shape */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="relative transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-3">
-          <div className="w-40 h-32 md:w-48 md:h-40 bg-white/10 backdrop-blur-sm border border-white/15 rounded-md shadow-2xl relative" style={{
-            transform: 'perspective(400px) rotateX(20deg) rotateY(-12deg)'
-          }}>
-            <div className="absolute inset-x-4 top-2 h-1 bg-gold/70 rounded" />
-            <div className="absolute bottom-3 left-4 right-4 h-2 bg-white/20 rounded" />
+      <Link href="/product/candle-dust-covers" className="group block relative overflow-hidden rounded-2xl aspect-[5/6] bg-ink">
+        <Image src={img} alt={cat.name} fill className="object-cover transition-transform duration-[900ms] group-hover:scale-110" sizes="(max-width: 768px) 50vw, 25vw" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent group-hover:from-black/90 transition-all" />
+        <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between text-ivory">
+          <div className="flex items-center justify-between">
+            <span className="text-[11px] uppercase tracking-[0.22em] opacity-70">0{i + 1}</span>
+            <ArrowUpRight className="h-4 w-4 opacity-60 group-hover:opacity-100 group-hover:rotate-12 transition-all" />
+          </div>
+          <div>
+            <h3 className="font-display font-light text-2xl md:text-3xl leading-[0.95] mb-2">{cat.name}</h3>
+            <p className="text-sm opacity-75 max-w-[85%]">{cat.tagline}</p>
           </div>
         </div>
-      </div>
-
-      <div className="absolute inset-0 p-6 md:p-8 flex flex-col justify-between text-ivory">
-        <div className="flex items-center justify-between">
-          <span className="text-[11px] uppercase tracking-[0.22em] opacity-70">0{i + 1}</span>
-          <ArrowUpRight className="h-4 w-4 opacity-60 group-hover:opacity-100 group-hover:rotate-12 transition-all" />
-        </div>
-        <div>
-          <h3 className={`font-display font-light ${isLarge ? 'text-4xl md:text-5xl' : 'text-2xl md:text-3xl'} leading-[0.95] mb-2`}>
-            {cat.name}
-          </h3>
-          <p className="text-sm opacity-70 max-w-[80%]">{cat.tagline}</p>
-        </div>
-      </div>
-    </motion.a>
+      </Link>
+    </motion.div>
   );
 }
 
@@ -70,7 +56,7 @@ export default function Categories() {
             </h2>
           </div>
           <p className="max-w-sm text-[15px] text-ink/60 md:text-right md:pb-2">
-            From boutique cosmetic runs to enterprise-scale shipping cartons — we manufacture the entire spectrum, in-house.
+            From boutique cosmetic runs to enterprise-scale shipping cartons &mdash; we manufacture the entire spectrum, in-house.
           </p>
         </div>
 

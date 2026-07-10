@@ -1,10 +1,20 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { SUCCESS_STORIES } from '@/lib/content';
+import { IMAGES } from '@/lib/inspiration';
 import PageHero from '@/components/shared/PageHero';
 import { ArrowUpRight, Star, PlayCircle, BadgeCheck } from 'lucide-react';
+
+const STORY_IMG: Record<string, string> = {
+  'lumen-skin': IMAGES.L2,
+  'field-notes-co': IMAGES.K1,
+  'maison-no-9': IMAGES.L1,
+  'aura-botanica': IMAGES.K2,
+  'northfolk-candle': IMAGES.L3,
+};
 
 function StoryHeroCard({ story }: { story: (typeof SUCCESS_STORIES)[number] }) {
   return (
@@ -56,15 +66,9 @@ function StoryCard({ story, i }: { story: (typeof SUCCESS_STORIES)[number]; i: n
       whileHover={{ y: -6 }}
     >
       <Link href={`/success-stories/${story.slug}`} className="group block">
-        <div className="relative aspect-[5/4] rounded-2xl overflow-hidden mb-5" style={{ background: `linear-gradient(135deg, ${story.hero.c1} 0%, ${story.hero.c2} 100%)` }}>
-          <div className="absolute inset-0 opacity-30 mix-blend-overlay" style={{ backgroundImage: 'radial-gradient(500px 300px at 30% 20%, rgba(255,255,255,0.4), transparent 60%)' }} />
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="transition-transform duration-700 group-hover:scale-110 group-hover:-rotate-2">
-              <div className="w-32 h-40 bg-white/10 backdrop-blur-sm border border-white/15 rounded-md shadow-xl relative" style={{ transform: 'perspective(400px) rotateX(15deg) rotateY(-12deg)' }}>
-                <div className="absolute inset-x-4 top-3 h-0.5 bg-gold/70 rounded" />
-              </div>
-            </div>
-          </div>
+        <div className="relative aspect-[5/4] rounded-2xl overflow-hidden mb-5 bg-ink">
+          <Image src={STORY_IMG[story.slug] || IMAGES.L1} alt={story.company} fill className="object-cover transition-transform duration-[900ms] group-hover:scale-110" sizes="(max-width: 768px) 100vw, 33vw" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
           <span className="absolute top-4 left-4 px-3 py-1 rounded-full bg-ivory/15 backdrop-blur border border-ivory/25 text-[10px] tracking-[0.22em] uppercase text-ivory">{story.industry}</span>
           <span className="absolute top-4 right-4 h-9 w-9 rounded-full bg-ivory/15 backdrop-blur border border-ivory/25 flex items-center justify-center text-ivory opacity-0 group-hover:opacity-100 transition-all"><ArrowUpRight className="h-4 w-4" /></span>
         </div>
